@@ -79,7 +79,7 @@ jobs:
         run: |
           python scripts/github-evidence.py download "$CANDIDATE_ID" "$CANDIDATE_SHA" out
           python scripts/bundle.py verify out
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ env.AZURE_SELECTED_CLIENT_ID }}
           tenant-id: ${{ env.AZURE_TARGET_TENANT_ID }}
@@ -120,7 +120,7 @@ jobs:
           CANDIDATE_ID: ${{ needs.preflight.outputs.artifact_id }}
           CANDIDATE_SHA: ${{ needs.preflight.outputs.artifact_sha }}
         run: python scripts/github-evidence.py download "$CANDIDATE_ID" "$CANDIDATE_SHA" out
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ env.AZURE_SELECTED_CLIENT_ID }}
           tenant-id: ${{ env.AZURE_TARGET_TENANT_ID }}
